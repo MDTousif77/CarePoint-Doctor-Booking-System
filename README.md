@@ -1,5 +1,3 @@
-# CarePoint-Doctor-Booking-System
-A full-stack doctor appointment booking platform built with React, AngularJS, Node.js, Express.js and MongoDB, featuring JWT authentication, doctor search, appointment scheduling and booking management.
 
 # 🏥 CarePoint – Doctor Appointment Booking System
 
@@ -9,66 +7,66 @@ A full-stack doctor appointment booking platform built with React, AngularJS, No
 ![Express.js](https://img.shields.io/badge/Express.js-REST_API-black?logo=express)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb)
 ![JWT](https://img.shields.io/badge/JWT-Authentication-orange)
-![License](https://img.shields.io/badge/License-MIT-blue)
 
 ## 📌 Project Overview
 
-CarePoint is a full-stack healthcare appointment booking platform designed to simplify the process of finding doctors, scheduling appointments and managing consultations.
+CarePoint is a full-stack healthcare appointment booking system designed to simplify the process of finding doctors, scheduling consultations and managing medical appointments.
 
-The platform provides two independent frontend implementations using React.js and AngularJS, connected to a centralized Node.js and Express.js backend with MongoDB database integration.
+The platform integrates React.js and AngularJS frontend applications with a centralized Node.js and Express.js backend, MongoDB database and JWT-based authentication.
 
-CarePoint aims to reduce manual appointment scheduling, improve accessibility and provide a streamlined digital healthcare booking experience.
+The primary objective is to improve healthcare accessibility through a convenient and user-friendly digital appointment management platform.
 
-## 🎯 Project Objectives
+## 🎯 Objectives
 
-- Simplify doctor discovery and appointment scheduling.
+- Simplify the doctor appointment booking process.
 - Reduce manual appointment management.
-- Implement secure user authentication.
+- Provide authenticated access to patient appointments.
+- Improve accessibility to healthcare services.
 - Prevent duplicate appointment bookings.
-- Provide a responsive and user-friendly interface.
-- Demonstrate full-stack development and REST API integration.
+- Demonstrate full-stack web development.
 
 ## ✨ Key Features
 
 ### User Authentication
 - User registration and login.
 - JWT-based authentication.
-- Password hashing using bcryptjs.
+- Password hashing.
 - Protected API routes.
-- Session management and logout.
+- User logout.
 
 ### Doctor Discovery
 - Browse available doctors.
 - Search doctors by name.
-- Filter doctors by specialty and location.
-- View experience, ratings and consultation fees.
+- Filter doctors by medical specialty.
+- View doctor profiles.
+- View consultation fees and experience.
 
 ### Appointment Management
+- Schedule doctor appointments.
 - Select appointment dates and time slots.
-- Submit patient information.
-- Prevent duplicate slot bookings.
-- View personal appointments.
+- View booked appointments.
 - Cancel existing appointments.
+- Prevent duplicate bookings.
 
-### Dual Frontend Architecture
-- Modern React.js frontend.
-- AngularJS-based alternative frontend.
-- Shared backend and REST APIs.
+### Frontend Applications
+- React.js frontend.
+- AngularJS alternative frontend.
 - Responsive user interface.
+- Centralized backend integration.
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
-|----------|-------------|
+| Category | Technology |
+|----------|------------|
 | Frontend | React.js, AngularJS |
 | Backend | Node.js, Express.js |
-| Database | MongoDB, MongoDB Atlas |
+| Database | MongoDB |
 | Authentication | JWT, bcryptjs |
 | Styling | HTML5, CSS3 |
 | Build Tool | Vite |
-| API Architecture | REST API |
+| API | REST API |
 | Version Control | Git, GitHub |
-| Development Tools | VS Code, npm |
+| IDE | Visual Studio Code |
 
 ## 🏗️ System Architecture
 
@@ -76,10 +74,10 @@ CarePoint aims to reduce manual appointment scheduling, improve accessibility an
 flowchart TD
     A[Patient / User] --> B[React Frontend]
     A --> C[AngularJS Frontend]
-    B --> D[Express REST API]
+    B --> D[Node.js and Express.js]
     C --> D
-    D --> E[JWT Authentication]
-    D --> F[Doctor Management]
+    D --> E[Authentication Module]
+    D --> F[Doctor Discovery Module]
     D --> G[Appointment Management]
     E --> H[(MongoDB)]
     G --> H
@@ -93,35 +91,18 @@ CarePoint-Doctor-Booking-System/
 │
 ├── backend/
 │   ├── config/
-│   │   └── db.js
 │   ├── data/
-│   │   └── doctors.js
 │   ├── middleware/
-│   │   └── authMiddleware.js
 │   ├── models/
-│   │   ├── User.js
-│   │   ├── Doctor.js
-│   │   └── Appointment.js
 │   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── doctorRoutes.js
-│   │   └── appointmentRoutes.js
 │   ├── server.js
 │   ├── .env.example
 │   └── package.json
 │
 ├── react-app/
 │   ├── src/
-│   │   ├── App.jsx
-│   │   ├── Auth.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── BookingModal.jsx
-│   │   ├── Appointments.jsx
-│   │   ├── api.js
-│   │   └── main.jsx
 │   ├── index.html
 │   ├── vite.config.js
-│   ├── .env.example
 │   └── package.json
 │
 ├── angular-app/
@@ -129,8 +110,8 @@ CarePoint-Doctor-Booking-System/
 │   ├── index.html
 │   └── style.css
 │
-├── .gitignore
 ├── README.md
+├── .gitignore
 └── LICENSE
 ```
 
@@ -138,37 +119,34 @@ CarePoint-Doctor-Booking-System/
 
 ### Prerequisites
 
-Ensure that the following software is installed:
-
-- Node.js 22
+- Node.js
 - npm
-- Git
 - MongoDB or MongoDB Atlas
-- VS Code (recommended)
+- Git
+- Visual Studio Code
 
 ### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/CarePoint-Doctor-Booking-System.git
+```
 
+Navigate to the project directory.
+
+```bash
 cd CarePoint-Doctor-Booking-System
 ```
 
-### Step 2: Configure the Backend
+### Step 2: Backend Setup
 
 ```bash
 cd backend
-npm ci
+npm install
 ```
 
-Create a `.env` file inside the backend directory using `.env.example` as a template.
+Create a `.env` file using the provided `.env.example` template.
 
-```env
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_long_random_secret
-JWT_EXPIRES_IN=7d
-```
+Configure the MongoDB connection string, JWT secret and server port according to the template.
 
 Start the backend server:
 
@@ -176,29 +154,19 @@ Start the backend server:
 npm run dev
 ```
 
-Backend URL:
-
-```text
-http://localhost:5000
-```
-
-### Step 3: Run the React Frontend
+### Step 3: React Frontend Setup
 
 Open a new terminal from the project root.
 
 ```bash
 cd react-app
-npm ci
+npm install
 npm run dev
 ```
 
-Frontend URL:
+Open the local URL displayed in the terminal.
 
-```text
-http://localhost:5173
-```
-
-### Step 4: Run the AngularJS Frontend
+### Step 4: AngularJS Frontend Setup
 
 Open another terminal from the project root.
 
@@ -207,133 +175,86 @@ cd angular-app
 npx live-server --port=3001
 ```
 
-AngularJS URL:
-
-```text
-http://localhost:3001
-```
-
-## 🔌 REST API Documentation
-
-### Authentication APIs
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/auth/register | Register a new user |
-| POST | /api/auth/login | Authenticate user |
-| GET | /api/auth/me | Retrieve authenticated user |
-
-### Doctor APIs
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/doctors | Retrieve available doctors |
-| GET | /api/doctors/:id | Retrieve doctor details |
-
-### Appointment APIs
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/appointments | Create appointment |
-| GET | /api/appointments | Retrieve user appointments |
-| GET | /api/appointments/:id | Retrieve appointment details |
-| DELETE | /api/appointments/:id | Cancel appointment |
-
-### System API
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/health | Backend health check |
-
-Protected endpoints require an authentication token:
-
-```http
-Authorization: Bearer YOUR_JWT_TOKEN
-```
-
 ## 🔄 Application Workflow
 
-1. User registers or logs into CarePoint.
-2. The backend validates user credentials.
-3. A JWT authentication token is generated.
-4. The user searches for available doctors.
-5. The user selects a doctor, date and time slot.
-6. The backend validates appointment availability.
-7. Appointment details are stored in MongoDB.
-8. The user can view or cancel their appointments.
+1. The user registers or logs into the platform.
+2. The backend validates the user credentials.
+3. The user searches for available doctors.
+4. The user selects a doctor and appointment slot.
+5. The backend validates the booking request.
+6. Appointment information is stored in MongoDB.
+7. The user can view or cancel appointments.
 
 ## 🔐 Security Features
 
-- JWT-based authentication.
+- JWT-based user authentication.
 - Password hashing using bcryptjs.
-- Protected appointment routes.
-- User-specific appointment access.
+- Protected backend routes.
 - Server-side appointment validation.
-- Duplicate appointment prevention.
 - Environment-based credential management.
-- Cross-Origin Resource Sharing configuration.
+- User-specific appointment access.
+- Duplicate appointment prevention.
 
-Never upload your `.env` file, database credentials or JWT secret to GitHub.
+Private environment variables, database credentials and authentication secrets must never be uploaded to GitHub.
 
-## 📈 Future Enhancements
+## 🌍 Applications
+
+- Hospital appointment management.
+- Clinic appointment scheduling.
+- Digital healthcare booking platforms.
+- Patient appointment management.
+- Academic full-stack development projects.
+
+## 🚀 Future Enhancements
 
 - AI-powered doctor recommendations.
-- Intelligent symptom-based doctor discovery.
-- Online video consultation.
-- Doctor and administrator dashboards.
-- Email and SMS appointment reminders.
+- Online video consultations.
 - Online payment integration.
+- Email and SMS appointment reminders.
+- Doctor and administrator dashboards.
 - Electronic medical records.
 - Multilingual support.
-- Advanced healthcare analytics.
-- Cloud deployment and scalability.
+- Healthcare analytics dashboard.
+- Mobile application integration.
+- Cloud deployment.
 
-## 🧪 Project Status
+## 📊 Project Status
 
-- Source code available.
-- React and AngularJS frontend implementations.
-- Backend REST API implemented.
-- MongoDB integration implemented.
-- JavaScript syntax validation completed.
+- Frontend implementation available.
+- Backend implementation available.
+- Database integration implemented.
+- Authentication functionality implemented.
 - End-to-end runtime testing pending.
 - Production deployment pending.
 
 ## 🤝 Contributing
 
-Contributions, suggestions and improvements are welcome.
+Contributions and suggestions are welcome.
 
 1. Fork the repository.
 2. Create a feature branch.
-3. Commit your changes.
-4. Push your branch.
-5. Open a pull request.
+3. Make the necessary changes.
+4. Commit your changes.
+5. Push to your branch.
+6. Submit a pull request.
 
 ## ⚠️ Disclaimer
 
-CarePoint is an educational and portfolio project.
+This project is developed for educational and demonstration purposes. It is not intended for production medical services or emergency healthcare.
 
-It is not intended for production medical services, clinical decision-making or emergency healthcare. Use fictional patient information for testing and demonstrations.
+Use fictional patient information during testing and demonstrations.
 
-AngularJS is included for academic demonstration and is no longer officially supported.
+AngularJS is included for academic purposes and is no longer officially supported.
 
-## 📄 License
+## 📄 License and Attribution
 
-This project is licensed under the MIT License.
+Refer to the LICENSE file for applicable licensing terms.
 
-See the [LICENSE](LICENSE) file for details.
-
-## 👩‍💻 Developer
-
-**Anamika Bhattacharjee**
-
-BCA | Brainware University
-
-Full-Stack Development | Artificial Intelligence |
-Machine Learning | Technology Innovation
+Original copyright notices and developer credits must be preserved when redistributing or modifying the project.
 
 ---
 
-### ⭐ Support the Project
+## ⭐ Support
 
 If you find this project useful, consider giving the repository a star.
 
